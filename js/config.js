@@ -10,7 +10,7 @@ const CLINIC = {
   address: "Main Road, Karad, Maharashtra",
   phone: "+91 90116 11820",
   whatsapp: "919011611820",          // country code first, digits only
-  email: "hello@example.com",
+  email: "sumantjadhav.077@gmail.com",
   emergencyNumber: "112",
   mapLink: "https://maps.google.com/?q=Karad",
 
