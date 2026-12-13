@@ -120,3 +120,81 @@ input[type=text], input[type=number], input[type=tel], input[type=email], select
 .lead { max-width: 32em; color: var(--mute); font-size: 18px; }
 .hidden { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* 9. HOME PAGE ---------------------------------------- */
+.hero { padding-top: 10px; }
+.hero h1 { max-width: 11em; margin: 14px 0 14px; }
+.ecg { width: 100%; max-width: 520px; height: 60px; display: block; margin-top: 30px; }
+.ecg path {
+  fill: none; stroke: var(--teal); stroke-width: 3;
+  stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 900; stroke-dashoffset: 900;
+  animation: draw 2.8s ease-out .3s forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .ecg path { stroke-dashoffset: 0; } }
+
+/* 10. BODY MAP PAGE ----------------------------------- */
+.mapgrid { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 26px; align-items: start; }
+@media (max-width: 760px) { .mapgrid { grid-template-columns: 1fr; } }
+
+.stage {
+  position: relative; border-radius: 22px; padding: 14px 10px 6px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 90%, #0E4A55 0%, var(--stage) 62%);
+}
+.stage::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(94, 230, 224, .07) 0 1px, transparent 1px 4px);
+}
+.sweep {
+  position: absolute; left: 0; right: 0; height: 60px; top: -60px; pointer-events: none;
+  background: linear-gradient(transparent, rgba(94, 230, 224, .22), transparent);
+  animation: sweep 4.5s linear infinite;
+}
+@keyframes sweep { to { top: 100%; } }
+.stage svg { display: block; width: 100%; height: auto; max-height: 560px; }
+.who { position: absolute; left: 14px; top: 12px; z-index: 2; color: var(--holo); font-size: 13px; }
+
+.r {
+  fill: rgba(94, 230, 224, .1); stroke: var(--holo); stroke-width: 1.6;
+  cursor: pointer; filter: url(#glow); transition: fill .2s;
+}
+.r:hover, .r:focus-visible { fill: rgba(94, 230, 224, .35); outline: none; }
+.r.act { fill: rgba(94, 230, 224, .5); }
+.r.has { stroke: #fff; stroke-width: 2.4; }
+.ring { fill: none; stroke: var(--holo); opacity: .5; }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+.panel .sub { color: var(--mute); margin: 0 0 14px; }
+.spec { font-weight: 600; color: var(--teal-d); margin: 16px 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  border-radius: 999px; padding: 8px 14px; font: 500 15px var(--font-body); cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+.chip.urgent { border-color: var(--alert); }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+.doc-toggle { display: flex; align-items: center; gap: 8px; font-weight: 400; color: var(--mute); margin-top: 22px; font-size: 14px; }
+.doc-toggle input { accent-color: var(--teal); width: 18px; height: 18px; }
+.docbox { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.docbox .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.docbox input { flex: 1; min-width: 130px; }
+
+/* 11. SUMMARY PAGE ------------------------------------ */
+.sum { max-width: 620px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+.sum dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 0 0 16px; }
+.sum dt { color: var(--mute); }
+.sum dd { margin: 0; font-weight: 600; }
+.sum ul { margin: 6px 0 16px; padding-left: 20px; }
+
+/* 12. ABOUT PAGE -------------------------------------- */
+.doctor { text-align: center; }
+.avatar {
+  width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 14px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--teal); color: #fff; font: 700 30px var(--font-head);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.doctor .role { color: var(--teal-d); font-weight: 600; margin-bottom: 8px; }
