@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome – Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-nav"></div>
+
+  <main>
+    <section class="hero">
+      <p class="lead" data-clinic="city"></p>
+      <h1 data-clinic="tagline"></h1>
+      <p class="lead">Tell us what is bothering you. Tap the body, pick your concerns, and we will have your visit ready before you arrive.</p>
+      <div class="btn-row">
+        <a class="btn" href="register.html">Plan my visit</a>
+        <a class="btn ghost" href="about.html">Meet our doctors</a>
+      </div>
+
+      <svg class="ecg" viewBox="0 0 520 60" aria-hidden="true">
+        <path d="M0 34 H150 L168 34 L180 8 L196 54 L210 22 L222 34 H340 L356 34 L368 14 L382 48 L394 34 H520"/>
+      </svg>
+
+      <div class="cards" id="highlights"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Build the floating cards from CLINIC.highlights
+    document.addEventListener("DOMContentLoaded", function () {
+      var box = document.getElementById("highlights");
+      CLINIC.highlights.forEach(function (h) {
+        var card = document.createElement("div");
+        card.className = "card float";
+        var t = document.createElement("h3");
+        t.textContent = h.title;
+        var p = document.createElement("p");
+        p.textContent = h.text;
+        card.append(t, p);
+        box.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>

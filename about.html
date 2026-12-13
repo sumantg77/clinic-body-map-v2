@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About – Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-nav"></div>
+
+  <main>
+    <h1 data-clinic="name"></h1>
+    <p class="lead" data-clinic="tagline"></p>
+
+    <h2 style="margin-top:36px">Our doctors</h2>
+    <div class="cards" id="doctors"></div>
+
+    <div class="btn-row">
+      <a class="btn" href="register.html">Plan my visit</a>
+      <a class="btn ghost" href="contact.html">Contact us</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var box = document.getElementById("doctors");
+      CLINIC.doctors.forEach(function (d) {
+        var card = document.createElement("div");
+        card.className = "card doctor";
+
+        // Photo if the file exists, otherwise a circle with initials
+        var avatar = document.createElement("div");
+        avatar.className = "avatar";
+        var initials = d.name.replace(/^Dr\.?\s*/i, "").split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2);
+        avatar.textContent = initials;
+        if (d.photo) {
+          var img = new Image();
+          img.alt = d.name;
+          img.onload = function () { avatar.textContent = ""; avatar.appendChild(img); };
+          img.src = d.photo;
+        }
+
+        var h = document.createElement("h3");
+        h.textContent = d.name;
+        var role = document.createElement("p");
+        role.className = "role";
+        role.textContent = d.role;
+        var about = document.createElement("p");
+        about.textContent = d.about;
+
+        card.append(avatar, h, role, about);
+        box.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* 11. SUMMARY PAGE ------------------------------------ */
+.sum { max-width: 620px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+.sum dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 0 0 16px; }
+.sum dt { color: var(--mute); }
+.sum dd { margin: 0; font-weight: 600; }
+.sum ul { margin: 6px 0 16px; padding-left: 20px; }

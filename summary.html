@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visit summary – Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-nav"></div>
+
+  <main>
+    <div class="sum">
+      <h2>Your visit summary</h2>
+      <dl id="details"></dl>
+
+      <strong>Concerns</strong>
+      <ul id="concerns"></ul>
+
+      <div class="warn hidden" id="urgent"></div>
+      <p class="note">This lists services related to the areas you picked. It is not a diagnosis.</p>
+
+      <div class="btn-row">
+        <a class="btn ghost" href="bodymap.html">Edit</a>
+        <button class="btn ghost" id="copy" type="button">Copy</button>
+        <a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+      </div>
+      <p class="note" id="msg"></p>
+      <p class="note"><a href="index.html" id="restart">Start over for another patient</a></p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var patient = Store.get("patient", null);
+      var selected = Store.get("selection", {});
+      var keys = Object.keys(selected);
+      if (!patient) { location.href = "register.html"; return; }
+      if (!keys.length) { location.href = "bodymap.html"; return; }
+
+      // Patient details
+      var dl = document.getElementById("details");
+      [["Name", patient.name], ["Age", patient.age], ["Gender", patient.gender], ["Phone", patient.phone]]
+        .forEach(function (row) {
+          var dt = document.createElement("dt");
+          var dd = document.createElement("dd");
+          dt.textContent = row[0];
+          dd.textContent = row[1];
+          dl.append(dt, dd);
+        });
+
+      // Concerns list and plain-text message
+      var ul = document.getElementById("concerns");
+      var lines = [];
+      var urgent = false;
+      keys.forEach(function (k) {
+        var s = selected[k];
+        var text = s.region.charAt(0).toUpperCase() + s.region.slice(1) + ": " + s.name + " (" + s.spec + ")";
+        lines.push(text);
+        if (s.urgent) urgent = true;
+        var li = document.createElement("li");
+        li.textContent = text;
+        ul.appendChild(li);
+      });
+
+      if (urgent) {
+        var w = document.getElementById("urgent");
+        w.textContent = "You selected a symptom that can be urgent. If it is severe or sudden, call " + CLINIC.emergencyNumber + " or go to the nearest emergency room now.";
+        w.classList.remove("hidden");
+      }
+
+      var message =
+        "Hello, I would like to book a visit at " + CLINIC.name + ".\n" +
+        "Name: " + patient.name + "\n" +
+        "Age: " + patient.age + "\n" +
+        "Gender: " + patient.gender + "\n" +
+        "Phone: " + patient.phone + "\n" +
+        "Concerns:\n- " + lines.join("\n- ");
+
+      document.getElementById("wa").href = "https://wa.me/" + CLINIC.whatsapp + "?text=" + encodeURIComponent(message);
+
+      document.getElementById("copy").addEventListener("click", function () {
+        var out = document.getElementById("msg");
+        try {
+          navigator.clipboard.writeText(message).then(
+            function () { out.textContent = "Summary copied."; },
+            function () { out.textContent = "Copy is blocked in this browser. Use the WhatsApp button instead."; }
+          );
+        } catch (e) {
+          out.textContent = "Copy is blocked in this browser. Use the WhatsApp button instead.";
+        }
+      });
+
+      // Start over clears the patient and selections
+      document.getElementById("restart").addEventListener("click", function () { Store.clear(); });
+    });
+  </script>
+</body>
+</html>

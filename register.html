@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient details – Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-nav"></div>
+
+  <main>
+    <div class="form-wrap">
+      <h2>About the patient</h2>
+      <p class="lead">Four quick details so we can prepare your visit.</p>
+
+      <label for="fname">Full name</label>
+      <input type="text" id="fname" autocomplete="name">
+
+      <label for="fage">Age</label>
+      <input type="number" id="fage" min="0" max="120" inputmode="numeric">
+
+      <label>Gender</label>
+      <div class="seg" id="gender">
+        <button type="button" data-g="Male" aria-pressed="false">Male</button>
+        <button type="button" data-g="Female" aria-pressed="false">Female</button>
+      </div>
+
+      <label for="fphone">Phone number</label>
+      <input type="tel" id="fphone" autocomplete="tel" inputmode="tel">
+
+      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:20px">
+        <input type="checkbox" id="fconsent" style="margin-top:5px;accent-color:var(--teal)">
+        <span>I agree to share these details with the clinic so they can prepare for my visit.</span>
+      </label>
+
+      <p class="error" id="ferr" role="alert"></p>
+
+      <div class="btn-row">
+        <a class="btn ghost" href="index.html">Back</a>
+        <button class="btn" id="fnext" type="button">Show my body map</button>
+      </div>
+
+      <p class="note">Your details stay in this browser until you choose to send them to the clinic.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var gender = "";
+      var saved = Store.get("patient", null);
+
+      // Refill the form if the visitor came back to edit
+      if (saved) {
+        document.getElementById("fname").value = saved.name || "";
+        document.getElementById("fage").value = saved.age || "";
+        document.getElementById("fphone").value = saved.phone || "";
+        gender = saved.gender || "";
+      }
+
+      var buttons = document.querySelectorAll("#gender button");
+      function paint() {
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.dataset.g === gender ? "true" : "false");
+        });
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () { gender = b.dataset.g; paint(); });
+      });
+      paint();
+
+      document.getElementById("fnext").addEventListener("click", function () {
+        var name = document.getElementById("fname").value.trim();
+        var age = document.getElementById("fage").value;
+        var phone = document.getElementById("fphone").value.trim();
+        var consent = document.getElementById("fconsent").checked;
+        var msg = "";
+
+        if (!name) msg = "Enter the patient's name.";
+        else if (age === "" || Number(age) < 0 || Number(age) > 120) msg = "Enter an age between 0 and 120.";
+        else if (!gender) msg = "Choose male or female.";
+        else if (phone.replace(/\D/g, "").length < 10) msg = "Enter a phone number with at least 10 digits.";
+        else if (!consent) msg = "Please tick the box to continue.";
+
+        document.getElementById("ferr").textContent = msg;
+        if (msg) return;
+
+        Store.set("patient", { name: name, age: age, gender: gender, phone: phone });
+        location.href = "bodymap.html";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-nav"></div>
+
+  <main>
+    <h1>Contact us</h1>
+    <p class="lead">We are happy to help. Call, message, or visit.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Address</h3>
+        <p data-clinic="address"></p>
+        <div class="btn-row"><a class="btn ghost" id="maplink" target="_blank" rel="noopener">Open in Maps</a></div>
+      </div>
+      <div class="card">
+        <h3>Timings</h3>
+        <div id="timings"></div>
+      </div>
+      <div class="card">
+        <h3>Talk to us</h3>
+        <p data-clinic="phone"></p>
+        <div class="btn-row">
+          <a class="btn" id="calllink">Call</a>
+          <a class="btn ghost" id="walink" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="warn" style="margin-top:28px">
+      In an emergency, call <strong id="emg"></strong> or go to the nearest emergency room.
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("maplink").href = CLINIC.mapLink;
+      document.getElementById("calllink").href = "tel:" + CLINIC.phone.replace(/[^\d+]/g, "");
+      document.getElementById("walink").href = "https://wa.me/" + CLINIC.whatsapp;
+      document.getElementById("emg").textContent = CLINIC.emergencyNumber;
+
+      var t = document.getElementById("timings");
+      CLINIC.timings.forEach(function (row) {
+        var p = document.createElement("p");
+        var b = document.createElement("strong");
+        b.textContent = row.days + ": ";
+        p.append(b, document.createTextNode(row.hours));
+        t.appendChild(p);
+      });
+    });
+  </script>
+</body>
+</html>
