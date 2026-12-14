@@ -1,0 +1,6 @@
+/* 14. BODY PICTURE HOTSPOTS --------------------------- */
+.stage svg { max-height: 680px; }
+.stage .r { fill: transparent; stroke: transparent; stroke-width: 3; filter: none; cursor: pointer; transition: fill .2s, stroke .2s; }
+.stage .r:hover, .stage .r:focus-visible { fill: rgba(94, 230, 224, .28); stroke: var(--holo); outline: none; }
+.stage .r.act { fill: rgba(94, 230, 224, .38); stroke: var(--holo); }
+.stage .r.has { fill: rgba(255, 255, 255, .22); stroke: #fff; }

@@ -64,7 +64,7 @@
       var urgent = false;
       keys.forEach(function (k) {
         var s = selected[k];
-        var text = s.region.charAt(0).toUpperCase() + s.region.slice(1) + ": " + s.name + " (" + s.spec + ")";
+        var text = (s.label || s.region) + ": " + s.name + " (" + s.spec + ")" + (s.sev ? " - " + s.sev : "");
         lines.push(text);
         if (s.urgent) urgent = true;
         var li = document.createElement("li");

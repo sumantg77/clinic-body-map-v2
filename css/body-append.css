@@ -1,0 +1,8 @@
+/* 13. BODY VIEW TOGGLE -------------------------------- */
+.view { position: relative; z-index: 3; display: flex; justify-content: center; gap: 8px; padding: 6px 0 10px; }
+.view button {
+  border: 1px solid var(--holo); background: transparent; color: var(--holo);
+  border-radius: 999px; padding: 6px 18px; font: 600 14px var(--font-body); cursor: pointer;
+}
+.view button[aria-pressed="true"] { background: var(--holo); color: var(--stage); }
+.stage svg { max-height: 640px; }
